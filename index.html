@@ -4,7 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bug Fix Academy</title><link rel="stylesheet" href="style.css">
-</head>
+</head><h2>Say hello</h2>
+<input id="nameBox" placeholder="Type your name">
+<button id="helloButton">Greet me</button>
+<p id="greeting"></p>
+
+<script>
+  document.getElementById("helloButton").addEventListener("click", function () {
+    const name = document.getElementById("nameBox").value;
+    document.getElementById("greeting").textContent = "Hello, " + name + "!";
+  });
+</script>
 <body>
   <h1>Bug Fix Academy</h1>
   <p>Learn to build websites, fix bugs and stay safe online.</p>
