@@ -24,7 +24,10 @@
   <input id="nameBox" placeholder="Type your name">
   <button id="helloButton">Greet me</button>
   <p id="greeting"></p>
-
+<h2>Bug checker</h2>
+  <textarea id="codeBox" rows="6" placeholder="Paste JavaScript here"></textarea>
+  <button id="checkButton">Check my code</button>
+  <p id="result"></p>
   <script>
     const tips = [
       "Never put passwords in your code.",
@@ -48,6 +51,21 @@
         greeting.textContent = "That name is too long.";
       } else {
         greeting.textContent = "Hello, " + name + "!";
+      }
+    });document.getElementById("checkButton").addEventListener("click", function () {
+      const code = document.getElementById("codeBox").value;
+      const result = document.getElementById("result");
+
+      if (code.trim() === "") {
+        result.textContent = "Please paste some code first.";
+        return;
+      }
+
+      try {
+        new Function(code);
+        result.textContent = "No syntax errors found.";
+      } catch (error) {
+        result.textContent = "Bug found: " + error.message;
       }
     });
   </script>
