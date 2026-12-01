@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bug Fix Academy</title>
+  <title>Bug Fix Academy</title><link rel="stylesheet" href="style.css">
 </head>
 <body>
   <h1>Bug Fix Academy</h1>
@@ -14,6 +14,13 @@
     <li>Build your first website</li>
     <li>Find and fix bugs</li>
     <li>Protect your website</li>
-  </ul>
+  </ul><button id="tipButton">Show a safety tip</button>
+  <p id="tip"></p>
+
+  <script>
+    document.getElementById("tipButton").addEventListener("click", function () {
+      document.getElementById("tip").textContent = "Never put passwords in your code.";
+    });
+  </script>
 </body>
 </html>
