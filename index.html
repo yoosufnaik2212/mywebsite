@@ -3,29 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bug Fix Academy</title><link rel="stylesheet" href="style.css">
-</head><h2>Say hello</h2>
-<input id="nameBox" placeholder="Type your name">
-<button id="helloButton">Greet me</button>
-<p id="greeting"></p>
-
-<script>
-document.getElementById("helloButton").addEventListener("click", function () {
-  const name = document.getElementById("nameBox").value.trim();
-  const greeting = document.getElementById("greeting");
-
-  if (name === "") {
-    greeting.textContent = "Please type your name.";
-  } else if (name.length > 20) {
-    greeting.textContent = "That name is too long.";
-  } else {
-    greeting.textContent = "Hello, " + name + "!";
-  }
-});
-    const name = document.getElementById("nameBox").value;
-    document.getElementById("greeting").textContent = "Hello, " + name + "!";
-  });
-</script>
+  <title>Bug Fix Academy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
 <body>
   <h1>Bug Fix Academy</h1>
   <p>Learn to build websites, fix bugs and stay safe online.</p>
@@ -35,12 +15,40 @@ document.getElementById("helloButton").addEventListener("click", function () {
     <li>Build your first website</li>
     <li>Find and fix bugs</li>
     <li>Protect your website</li>
-  </ul><button id="tipButton">Show a safety tip</button>
- <p id="tip"></p>
+  </ul>
+
+  <button id="tipButton">Show a safety tip</button>
+  <p id="tip"></p>
+
+  <h2>Say hello</h2>
+  <input id="nameBox" placeholder="Type your name">
+  <button id="helloButton">Greet me</button>
+  <p id="greeting"></p>
 
   <script>
+    const tips = [
+      "Never put passwords in your code.",
+      "Turn on two-factor authentication.",
+      "Keep your software updated."
+    ];
+    let number = 0;
+
     document.getElementById("tipButton").addEventListener("click", function () {
-      document.getElementById("tip").textContent = "Never put passwords in your code.";
+      document.getElementById("tip").textContent = tips[number];
+      number = (number + 1) % tips.length;
+    });
+
+    document.getElementById("helloButton").addEventListener("click", function () {
+      const name = document.getElementById("nameBox").value.trim();
+      const greeting = document.getElementById("greeting");
+
+      if (name === "") {
+        greeting.textContent = "Please type your name.";
+      } else if (name.length > 20) {
+        greeting.textContent = "That name is too long.";
+      } else {
+        greeting.textContent = "Hello, " + name + "!";
+      }
     });
   </script>
 </body>
