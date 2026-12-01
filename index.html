@@ -10,7 +10,18 @@
 <p id="greeting"></p>
 
 <script>
-  document.getElementById("helloButton").addEventListener("click", function () {
+document.getElementById("helloButton").addEventListener("click", function () {
+  const name = document.getElementById("nameBox").value.trim();
+  const greeting = document.getElementById("greeting");
+
+  if (name === "") {
+    greeting.textContent = "Please type your name.";
+  } else if (name.length > 20) {
+    greeting.textContent = "That name is too long.";
+  } else {
+    greeting.textContent = "Hello, " + name + "!";
+  }
+});
     const name = document.getElementById("nameBox").value;
     document.getElementById("greeting").textContent = "Hello, " + name + "!";
   });
