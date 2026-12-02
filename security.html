@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security Lessons</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="security.html">Security Lessons</a>
+  </nav>
+
+  <h1>Security Lessons</h1>
+  <p>Simple habits that protect your website and your users.</p>
+
+  <details>
+    <summary>1. Use HTTPS</summary>
+    <p>HTTPS locks the connection so nobody can read what visitors send. GitHub Pages turns it on for you: in Settings → Pages, tick <b>Enforce HTTPS</b>.</p>
+  </details>
+
+  <details>
+    <summary>2. Never put secrets in your code</summary>
+    <p>Passwords and secret keys in a public repository can be found by anyone. If one leaks, change it straight away.</p>
+  </details>
+
+  <details>
+    <summary>3. Stop XSS</summary>
+    <p>XSS happens when a site treats visitor input as code. Show input with <code>textContent</code>, not <code>innerHTML</code>.</p>
+  </details>
+
+  <details>
+    <summary>4. Check input on the server</summary>
+    <p>Checks in the browser can be bypassed. When you have a backend, check everything again there.</p>
+  </details>
+
+  <details>
+    <summary>5. Protect your accounts</summary>
+    <p>Use a strong, different password for each account and turn on two-factor authentication.</p>
+  </details>
+
+  <details>
+    <summary>6. Keep things updated</summary>
+    <p>Many hacks use old, known bugs. Update your tools and libraries regularly.</p>
+  </details>
+</body>
+</html>
