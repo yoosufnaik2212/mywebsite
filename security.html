@@ -3,46 +3,106 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Security Lessons</title>
+  <title>Bug Fix Academy</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
 </head>
 <body>
   <nav>
     <a href="index.html">Home</a>
     <a href="security.html">Security Lessons</a>
+    <a href="checker.html">Security Checker</a>
   </nav>
 
-  <h1>Security Lessons</h1>
-  <p>Simple habits that protect your website and your users.</p>
+  <img src="logo.svg" alt="Bug Fix Academy logo" class="logo">
+  <h1>Bug Fix Academy</h1>
+  <p>Learn to build websites, fix bugs and stay safe online.</p>
 
-  <details>
-    <summary>1. Use HTTPS</summary>
-    <p>HTTPS locks the connection so nobody can read what visitors send. GitHub Pages turns it on for you: in Settings → Pages, tick <b>Enforce HTTPS</b>.</p>
-  </details>
+  <h2>Lessons</h2>
+  <ul>
+    <li>Build your first website</li>
+    <li>Find and fix bugs</li>
+    <li>Protect your website</li>
+  </ul>
 
-  <details>
-    <summary>2. Never put secrets in your code</summary>
-    <p>Passwords and secret keys in a public repository can be found by anyone. If one leaks, change it straight away.</p>
-  </details>
+  <button id="tipButton">Show a safety tip</button>
+  <p id="tip"></p>
 
-  <details>
-    <summary>3. Stop XSS</summary>
-    <p>XSS happens when a site treats visitor input as code. Show input with <code>textContent</code>, not <code>innerHTML</code>.</p>
-  </details>
+  <h2>Say hello</h2>
+  <input id="nameBox" placeholder="Type your name">
+  <button id="helloButton">Greet me</button>
+  <p id="greeting"></p>
 
-  <details>
-    <summary>4. Check input on the server</summary>
-    <p>Checks in the browser can be bypassed. When you have a backend, check everything again there.</p>
-  </details>
+  <h2>Bug checker</h2>
+  <textarea id="codeBox" rows="6" placeholder="Paste JavaScript here"></textarea>
+  <button id="checkButton">Check my code</button>
+  <p id="result"></p>
 
-  <details>
-    <summary>5. Protect your accounts</summary>
-    <p>Use a strong, different password for each account and turn on two-factor authentication.</p>
-  </details>
+  <script>
+    const tips = [
+      "Never put passwords in your code.",
+      "Turn on two-factor authentication.",
+      "Keep your software updated."
+    ];
+    let number = 0;
 
-  <details>
-    <summary>6. Keep things updated</summary>
-    <p>Many hacks use old, known bugs. Update your tools and libraries regularly.</p>
-  </details>
+    document.getElementById("tipButton").addEventListener("click", function () {
+      document.getElementById("tip").textContent = tips[number];
+      number = (number + 1) % tips.length;
+    });
+
+    document.getElementById("helloButton").addEventListener("click", function () {
+      const name = document.getElementById("nameBox").value.trim();
+      const greeting = document.getElementById("greeting");
+
+      if (name === "") {
+        greeting.textContent = "Please type your name.";
+      } else if (name.length > 20) {
+        greeting.textContent = "That name is too long.";
+      } else {
+        greeting.textContent = "Hello, " + name + "!";
+      }
+    });
+
+    function explainError(message) {
+      const m = message.toLowerCase();
+      if (m.includes("unexpected token ';'") || m.includes("unexpected token ')'")) {
+        return "Check your brackets. You may have opened ( but forgot to close it with ).";
+      }
+      if (m.includes("unexpected end of input")) {
+        return "Your code ends too early. A closing bracket } or ) is probably missing.";
+      }
+      if (m.includes("missing ) after")) {
+        return "A closing bracket ) is missing.";
+      }
+      if (m.includes("unexpected identifier")) {
+        return "Something is out of place. Check for a missing comma, operator or semicolon just before it.";
+      }
+      if (m.includes("invalid or unexpected token")) {
+        return "There is a strange character. Check for a missing quote mark.";
+      }
+      if (m.includes("has already been declared")) {
+        return "You used the same variable name twice with let or const. Use a different name.";
+      }
+      return "Look at the line where the problem starts and check your brackets, quotes and commas.";
+    }
+
+    document.getElementById("checkButton").addEventListener("click", function () {
+      const code = document.getElementById("codeBox").value;
+      const result = document.getElementById("result");
+
+      if (code.trim() === "") {
+        result.textContent = "Please paste some code first.";
+        return;
+      }
+
+      try {
+        new Function(code);
+        result.textContent = "No syntax errors found. It may still have other bugs.";
+      } catch (error) {
+        result.textContent = "Bug found: " + error.message + " | Hint: " + explainError(error.message);
+      }
+    });
+  </script>
 </body>
 </html>
