@@ -9,6 +9,27 @@ body {
   line-height: 1.6;
 }
 
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+nav a {
+  color: #38bdf8;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 8px 14px;
+  border: 1px solid #334155;
+  border-radius: 10px;
+}
+
+nav a:hover {
+  background: #1e293b;
+}
+
 h1 {
   text-align: center;
   font-size: 2.4rem;
@@ -73,6 +94,10 @@ textarea {
   font-size: 1rem;
 }
 
+input[type="checkbox"] {
+  width: auto;
+}
+
 textarea {
   font-family: monospace;
 }
@@ -86,8 +111,30 @@ textarea:focus {
 
 #tip,
 #greeting,
-#result {
+#result,
+#score {
   color: #fbbf24;
   font-weight: bold;
   min-height: 1.5em;
+}
+
+details {
+  background: rgba(30, 41, 59, 0.8);
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 10px;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #4ade80;
+}
+
+code {
+  background: #0f172a;
+  padding: 2px 6px;
+  border-radius: 6px;
+  color: #fbbf24;
 }
