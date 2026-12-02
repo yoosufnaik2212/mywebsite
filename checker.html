@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security Checker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="security.html">Security Lessons</a>
+    <a href="checker.html">Security Checker</a>
+  </nav>
+
+  <h1>Security Checker</h1>
+  <p>Tick everything you have already done on your website.</p>
+
+  <div id="list"></div>
+  <button id="scoreButton">Get my score</button>
+  <p id="score"></p>
+  <ul id="advice"></ul>
+
+  <script>
+    const checks = [
+      { text: "My site uses HTTPS", advice: "Turn on Enforce HTTPS in your hosting settings." },
+      { text: "No passwords or secret keys are in my code", advice: "Remove secrets from your code and change any that leaked." },
+      { text: "I show visitor input with textContent, not innerHTML", advice: "Replace innerHTML with textContent when showing user input." },
+      { text: "My server checks all input again", advice: "Validate every input on the server, not only in the browser." },
+      { text: "I use strong, different passwords", advice: "Use a password manager and a unique password for each account." },
+      { text: "Two-factor authentication is on", advice: "Turn on two-factor authentication for your hosting and email accounts." },
+      { text: "I update my tools and libraries", advice: "Update regularly, because old versions have known bugs." }
+    ];
+
+    const list = document.getElementById("list");
+    checks.forEach(function (item, i) {
+      const label = document.createElement("label");
+      const box = document.createElement("input");
+      box.type = "checkbox";
+      box.id = "check" + i;
+      label.appendChild(box);
+      label.appendChild(document.createTextNode(" " + item.text));
+      label.style.display = "block";
+      label.style.margin = "10px 0";
+      list.appendChild(label);
+    });
+
+    document.getElementById("scoreButton").addEventListener("click", function () {
+      const advice = document.getElementById("advice");
+      advice.textContent = "";
+      let done = 0;
+
+      checks.forEach(function (item, i) {
+        if (document.getElementById("check" + i).checked) {
+          done++;
+        } else {
+          const li = document.createElement("li");
+          li.textContent = item.advice;
+          advice.appendChild(li);
+        }
+      });
+
+      const percent = Math.round((done / checks.length) * 100);
+      let message = "Score: " + done + " of " + checks.length + " (" + percent + "%). ";
+      message += percent === 100 ? "Great habits! This is not a guarantee of safety." : "Fix these next:";
+      document.getElementById("score").textContent = message;
+    });
+  </script>
+</body>
+</html>
