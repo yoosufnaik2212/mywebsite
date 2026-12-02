@@ -5,11 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bug Fix Academy</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
 </head>
-<body><nav>
+<body>
+  <nav>
     <a href="index.html">Home</a>
     <a href="security.html">Security Lessons</a>
-  </nav><img src="logo.svg" alt="Bug Fix Academy logo" class="logo">
+    <a href="checker.html">Security Checker</a>
+  </nav>
+
+  <img src="logo.svg" alt="Bug Fix Academy logo" class="logo">
   <h1>Bug Fix Academy</h1>
   <p>Learn to build websites, fix bugs and stay safe online.</p>
 
@@ -27,10 +32,12 @@
   <input id="nameBox" placeholder="Type your name">
   <button id="helloButton">Greet me</button>
   <p id="greeting"></p>
-<h2>Bug checker</h2>
+
+  <h2>Bug checker</h2>
   <textarea id="codeBox" rows="6" placeholder="Paste JavaScript here"></textarea>
   <button id="checkButton">Check my code</button>
   <p id="result"></p>
+
   <script>
     const tips = [
       "Never put passwords in your code.",
@@ -54,10 +61,10 @@
         greeting.textContent = "That name is too long.";
       } else {
         greeting.textContent = "Hello, " + name + "!";
-      
-      
       }
-    });function explainError(message) {
+    });
+
+    function explainError(message) {
       const m = message.toLowerCase();
       if (m.includes("unexpected token ';'") || m.includes("unexpected token ')'")) {
         return "Check your brackets. You may have opened ( but forgot to close it with ).";
