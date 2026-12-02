@@ -138,3 +138,8 @@ code {
   border-radius: 6px;
   color: #fbbf24;
 }
+.logo {
+  display: block;
+  width: 90px;
+  margin: 0 auto 10px;
+}
