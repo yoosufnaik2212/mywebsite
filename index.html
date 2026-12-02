@@ -51,8 +51,33 @@
         greeting.textContent = "That name is too long.";
       } else {
         greeting.textContent = "Hello, " + name + "!";
+      
+      
       }
-    });document.getElementById("checkButton").addEventListener("click", function () {
+    });function explainError(message) {
+      const m = message.toLowerCase();
+      if (m.includes("unexpected token ';'") || m.includes("unexpected token ')'")) {
+        return "Check your brackets. You may have opened ( but forgot to close it with ).";
+      }
+      if (m.includes("unexpected end of input")) {
+        return "Your code ends too early. A closing bracket } or ) is probably missing.";
+      }
+      if (m.includes("missing ) after")) {
+        return "A closing bracket ) is missing.";
+      }
+      if (m.includes("unexpected identifier")) {
+        return "Something is out of place. Check for a missing comma, operator or semicolon just before it.";
+      }
+      if (m.includes("invalid or unexpected token")) {
+        return "There is a strange character. Check for a missing quote mark.";
+      }
+      if (m.includes("has already been declared")) {
+        return "You used the same variable name twice with let or const. Use a different name.";
+      }
+      return "Look at the line where the problem starts and check your brackets, quotes and commas.";
+    }
+
+    document.getElementById("checkButton").addEventListener("click", function () {
       const code = document.getElementById("codeBox").value;
       const result = document.getElementById("result");
 
@@ -63,9 +88,9 @@
 
       try {
         new Function(code);
-        result.textContent = "No syntax errors found.";
+        result.textContent = "No syntax errors found. It may still have other bugs.";
       } catch (error) {
-        result.textContent = "Bug found: " + error.message;
+        result.textContent = "Bug found: " + error.message + " | Hint: " + explainError(error.message);
       }
     });
   </script>
