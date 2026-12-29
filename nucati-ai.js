@@ -25,8 +25,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const sendBtn = document.getElementById("nucati-send-btn");
   const messages = document.getElementById("nucati-messages");
 
-  // Your full Cloudflare Worker URL
-  const WORKER_URL = "https://workers.dev";
+  // Full Cloudflare Worker URL
+  const WORKER_URL = "https://" + "nucati-ai.aninnu.workers.dev/";
 
   toggleBtn.onclick = () => {
     chatBox.style.display = chatBox.style.display === "flex" ? "none" : "flex";
