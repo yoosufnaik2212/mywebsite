@@ -25,6 +25,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const sendBtn = document.getElementById("nucati-send-btn");
   const messages = document.getElementById("nucati-messages");
 
+  // Your live Cloudflare Worker URL
+  const WORKER_URL = "https://workers.dev";
+
   toggleBtn.onclick = () => {
     chatBox.style.display = chatBox.style.display === "flex" ? "none" : "flex";
   };
@@ -33,35 +36,38 @@ document.addEventListener("DOMContentLoaded", () => {
     chatBox.style.display = "none";
   };
 
-  function getBotReply(text) {
-    const q = text.toLowerCase();
-    if (q.includes("hello") || q.includes("hi")) {
-      return "Hello! How can Nucati AI help you today?";
-    }
-    if (q.includes("bug") || q.includes("error") || q.includes("fix")) {
-      return "Paste the error message or describe the bug you are seeing, and I'll point you in the right direction.";
-    }
-    if (q.includes("quiz")) {
-      return "You can test your skills on our Quiz page! Look for the Quiz link in the menu or visit quiz.html.";
-    }
-    if (q.includes("nucati") || q.includes("about")) {
-      return "Nucati Maldives Bug Checker helps developers find and fix code issues fast.";
-    }
-    return "I'm still learning! Try asking about 'bugs', 'quiz', or 'Nucati'.";
-  }
-
-  function sendMessage() {
+  async function sendMessage() {
     const text = input.value.trim();
     if (!text) return;
 
-    messages.innerHTML += `<div class="nucati-msg nucati-user">${text}</div>`;
+    // Show user message safely
+    const userDiv = document.createElement("div");
+    userDiv.className = "nucati-msg nucati-user";
+    userDiv.textContent = text;
+    messages.appendChild(userDiv);
     input.value = "";
 
-    setTimeout(() => {
-      const reply = getBotReply(text);
-      messages.innerHTML += `<div class="nucati-msg nucati-bot">${reply}</div>`;
-      messages.scrollTop = messages.scrollHeight;
-    }, 300);
+    // Show temporary "Thinking..." bubble
+    const botDiv = document.createElement("div");
+    botDiv.className = "nucati-msg nucati-bot";
+    botDiv.textContent = "Thinking...";
+    messages.appendChild(botDiv);
+    messages.scrollTop = messages.scrollHeight;
+
+    try {
+      const response = await fetch(WORKER_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: text }),
+      });
+
+      const data = await response.json();
+      botDiv.textContent = data.reply || "Sorry, I couldn't generate a response.";
+    } catch (error) {
+      botDiv.textContent = "Connection error. Please try again in a moment.";
+    }
+
+    messages.scrollTop = messages.scrollHeight;
   }
 
   sendBtn.onclick = sendMessage;
