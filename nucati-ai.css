@@ -6,22 +6,21 @@
   width: 330px;
   max-width: 90vw;
   height: 430px;
-  /* Rich blend of deep red, fiery orange, warm yellow, and crimson */
-  background-color: #7c1d0b !important;
+  background-color: #991b1b !important;
   background-image: linear-gradient(
-    -45deg, 
-    #450a0a, 
-    #991b1b, 
-    #ea580c, 
-    #d97706, 
-    #ca8a04, 
-    #7f1d1d
+    -45deg,
+    #7f1d1d,
+    #dc2626,
+    #f97316,
+    #facc15,
+    #db2777,
+    #7e22ce
   ) !important;
   background-size: 400% 400% !important;
-  animation: nucatiColorFlow 10s ease infinite !important;
-  border: 1px solid rgba(251, 191, 36, 0.5);
+  animation: nucatiColorFlow 3s ease infinite !important;
+  border: 1px solid rgba(251, 191, 36, 0.6);
   border-radius: 14px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
   flex-direction: column;
   overflow: hidden;
   font-family: system-ui, -apple-system, sans-serif;
