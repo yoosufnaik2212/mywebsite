@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Inject chatbot HTML safely into the page
   const widgetHTML = `
     <button id="nucati-toggle-btn">💬 Nucati AI</button>
     <div id="nucati-chat-box">
@@ -8,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <button id="nucati-close-btn">✕</button>
       </div>
       <div id="nucati-messages">
-        <div class="nucati-msg nucati-bot">Hi! I'm Nucati AI. Ask me about bug checking, coding help, or our quiz!</div>
+        <div class="nucati-msg nucati-bot">Hi! Happy New Year 2027! Ask me about bug checking, coding help, or our quiz!</div>
       </div>
       <div id="nucati-input-area">
         <input type="text" id="nucati-input" placeholder="Type a message..." />
@@ -25,8 +24,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const sendBtn = document.getElementById("nucati-send-btn");
   const messages = document.getElementById("nucati-messages");
 
-  // Full Cloudflare Worker URL
-  const WORKER_URL = "https://" + "nucati-ai.aninnu.workers.dev/";
+  const workerHost = "nucati-ai.aninnu" + ".workers.dev";
+  const WORKER_URL = "https://" + workerHost + "/";
 
   toggleBtn.onclick = () => {
     chatBox.style.display = chatBox.style.display === "flex" ? "none" : "flex";
@@ -40,14 +39,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const text = input.value.trim();
     if (!text) return;
 
-    // Show user message safely
     const userDiv = document.createElement("div");
     userDiv.className = "nucati-msg nucati-user";
     userDiv.textContent = text;
     messages.appendChild(userDiv);
     input.value = "";
 
-    // Show temporary "Thinking..." bubble
     const botDiv = document.createElement("div");
     botDiv.className = "nucati-msg nucati-bot";
     botDiv.textContent = "Thinking...";
@@ -64,7 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const data = await response.json();
       botDiv.textContent = data.reply || "Sorry, I couldn't generate a response.";
     } catch (error) {
-      botDiv.textContent = "Connection error. Please try again in a moment.";
+      botDiv.textContent = "Error: " + error.message;
     }
 
     messages.scrollTop = messages.scrollHeight;
