@@ -400,3 +400,12 @@
       }
       try {
         new Function(code);
+        document.getElementById("bug-output").textContent = "No syntax errors found!";
+      } catch (err) {
+        document.getElementById("bug-output").textContent = "Syntax Error: " + err.message;
+      }
+    }
+  </script>
+  <script src="nucati-ai.js"></script>
+</body>
+</html>
