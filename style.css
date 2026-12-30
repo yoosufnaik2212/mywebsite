@@ -1,6 +1,6 @@
 body {
   font-family: "Segoe UI", Arial, sans-serif;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='none'%3E%3Cpath fill='%23030813' d='M0 300V220L150 170L260 215L400 150L520 225L680 175L800 230L940 160L1080 215L1200 185V300Z'/%3E%3Cpath fill='%23a9c8ee' opacity='.35' d='M400 150L372 180L400 172L425 190L450 170L470 185L440 160Z'/%3E%3Cpath fill='%23a9c8ee' opacity='.35' d='M940 160L910 192L940 184L965 200L990 180L1010 192L975 168Z'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='none'%3E%3Cpath fill='%230b2a5c' d='M0 300V190L120 140L200 175L330 80L420 150L520 110L640 185L760 95L850 160L980 120L1100 170L1200 130V300Z'/%3E%3Cpath fill='%23cfe6ff' opacity='.55' d='M330 80L300 118L330 108L350 125L372 105L395 128L420 150L385 105Z'/%3E%3Cpath fill='%23cfe6ff' opacity='.5' d='M760 95L735 128L760 118L780 135L800 118L830 140L850 160L805 115Z'/%3E%3C/svg%3E"), linear-gradient(118deg, transparent 28%, rgba(60,120,255,0.16) 42%, rgba(150,200,255,0.30) 50%, rgba(60,120,255,0.16) 58%, transparent 72%), linear-gradient(180deg, #01030f 0%, #041238 45%, #0a3367 78%, #1a6a8f 100%);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 1200 300' preserveAspectRatio='none'%3E%3Cpath fill='%23030813' d='M0 300V220L150 170L260 215L400 150L520 225L680 175L800 230L940 160L1080 215L1200 185V300Z'/%3E%3Cpath fill='%23a9c8ee' opacity='.35' d='M400 150L372 180L400 172L425 190L450 170L470 185L440 160Z'/%3E%3Cpath fill='%23a9c8ee' opacity='.35' d='M940 160L910 192L940 184L965 200L990 180L1010 192L975 168Z'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 1200 300' preserveAspectRatio='none'%3E%3Cpath fill='%230b2a5c' d='M0 300V190L120 140L200 175L330 80L420 150L520 110L640 185L760 95L850 160L980 120L1100 170L1200 130V300Z'/%3E%3Cpath fill='%23cfe6ff' opacity='.55' d='M330 80L300 118L330 108L350 125L372 105L395 128L420 150L385 105Z'/%3E%3Cpath fill='%23cfe6ff' opacity='.5' d='M760 95L735 128L760 118L780 135L800 118L830 140L850 160L805 115Z'/%3E%3C/svg%3E"), linear-gradient(118deg, transparent 28%, rgba(60,120,255,0.16) 42%, rgba(150,200,255,0.30) 50%, rgba(60,120,255,0.16) 58%, transparent 72%), linear-gradient(180deg, #01030f 0%, #041238 45%, #0a3367 78%, #1a6a8f 100%);
   background-repeat: no-repeat;
   background-position: bottom, bottom, center, center;
   background-size: 100% 26vh, 100% 38vh, 100% 100%, 100% 100%;
@@ -50,7 +50,7 @@ body {
   50%      { filter: drop-shadow(0 0 16px rgba(244, 114, 182, 0.95)); }
 }
 
-/* Twinkling stars (bigger) */
+/* Twinkling stars */
 body::before {
   content: "";
   position: fixed;
@@ -73,7 +73,7 @@ body::before {
   animation: twinkle 3s ease-in-out infinite alternate;
 }
 
-/* Shooting stars (10 of them) */
+/* Shooting stars */
 body::after,
 nav::before,
 html::before,
@@ -114,7 +114,7 @@ nav {
   margin-bottom: 20px;
 }
 
-/* Happy New Year banner (big, same colors as the logo) */
+/* Happy New Year 2027 banner */
 nav::after {
   content: "Happy New Year 2027";
   flex-basis: 100%;
