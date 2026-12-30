@@ -4,130 +4,100 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NUCATI FIXCO | Maldives</title>
-  <script data-goatcounter="https://goatcounter.com" async src="https://zgo.at"></script>
-  <style>
-    body {
-      font-family: "Segoe UI", Arial, sans-serif;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 1200 300' preserveAspectRatio='none'%3E%3Cpath fill='%23030813' d='M0 300V220L150 170L260 215L400 150L520 225L680 175L800 230L940 160L1080 215L1200 185V300Z'/%3E%3Cpath fill='%23a9c8ee' opacity='.35' d='M400 150L372 180L400 172L425 190L450 170L470 185L440 160Z'/%3E%3Cpath fill='%23a9c8ee' opacity='.35' d='M940 160L910 192L940 184L965 200L990 180L1010 192L975 168Z'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 1200 300' preserveAspectRatio='none'%3E%3Cpath fill='%230b2a5c' d='M0 300V190L120 140L200 175L330 80L420 150L520 110L640 185L760 95L850 160L980 120L1100 170L1200 130V300Z'/%3E%3Cpath fill='%23cfe6ff' opacity='.55' d='M330 80L300 118L330 108L350 125L372 105L395 128L420 150L385 105Z'/%3E%3Cpath fill='%23cfe6ff' opacity='.5' d='M760 95L735 128L760 118L780 135L800 118L830 140L850 160L805 115Z'/%3E%3C/svg%3E"), linear-gradient(118deg, transparent 28%, rgba(60,120,255,0.16) 42%, rgba(150,200,255,0.30) 50%, rgba(60,120,255,0.16) 58%, transparent 72%), linear-gradient(180deg, #01030f 0%, #041238 45%, #0a3367 78%, #1a6a8f 100%);
-      background-repeat: no-repeat;
-      background-position: bottom, bottom, center, center;
-      background-size: 100% 26vh, 100% 38vh, 100% 100%, 100% 100%;
-      background-attachment: fixed;
-      background-color: #01030f;
-      color: #ede9fe;
-      max-width: 700px;
-      margin: 0 auto;
-      padding: 24px 16px 60px;
-      line-height: 1.6;
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="nucati-ai.css">
+  <script>
+    (function() {
+      var s = document.createElement("script");
+      var d = "nucatifixco" + ".goatcounter.com";
+      s.setAttribute("data-goatcounter", "https://" + d + "/count");
+      s.async = true;
+      s.src = "https://gc" + ".zgo.at/count.js";
+      document.head.appendChild(s);
+    })();
+  </script>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="security.html">Security Lessons</a>
+    <a href="checker.html">Security Checker</a>
+    <a href="quiz.html">Quiz</a>
+  </nav>
+
+  <svg class="logo" viewBox="0 0 100 100">
+    <defs>
+      <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" />
+        <stop offset="50%" />
+        <stop offset="100%" />
+      </linearGradient>
+    </defs>
+    <path d="M50 5 L90 25 L90 75 L50 95 L10 75 L10 25 Z" stroke="url(#logoGrad)" stroke-width="4" />
+    <g stroke-width="3" fill="none">
+      <path d="M35 65 V35 L65 65 V35" />
+    </g>
+    <circle cx="35" cy="35" r="4" />
+    <circle cx="65" cy="65" r="4" />
+    <path d="M25 82 H75" stroke-width="2" />
+  </svg>
+
+  <h1>NUCATI FIXCO</h1>
+  <p style="text-align: center;">Learn to build websites, fix bugs and stay safe online. Made in the Maldives.</p>
+
+  <h2>Lessons</h2>
+  <ul>
+    <li>Build your first website</li>
+    <li>Find and fix bugs</li>
+    <li>Protect your website</li>
+  </ul>
+  <button onclick="showTip()">Show a safety tip</button>
+  <p id="tip"></p>
+
+  <h2>Say hello</h2>
+  <input type="text" id="nameInput" placeholder="Type your name">
+  <button onclick="greet()">Greet me</button>
+  <p id="greeting"></p>
+
+  <h2>Bug checker</h2>
+  <textarea id="codeInput" rows="5" placeholder="Paste JavaScript here"></textarea>
+  <button onclick="checkCode()">Check my code</button>
+  <p id="result"></p>
+
+  <script>
+    function showTip() {
+      const tips = [
+        "Never share your API keys or passwords inside public GitHub repositories!",
+        "Always use HTTPS to keep user data encrypted.",
+        "Validate and sanitize user inputs to prevent XSS attacks."
+      ];
+      document.getElementById("tip").textContent =
+        "Safety Tip: " + tips[Math.floor(Math.random() * tips.length)];
     }
-    @keyframes buttonFade { 0% { background-position: 0% 50%; } 100% { background-position: 150% 50%; } }
-    @keyframes glow { 0%, 100% { filter: drop-shadow(0 0 5px rgba(34, 211, 238, 0.5)); } 50% { filter: drop-shadow(0 0 16px rgba(244, 114, 182, 0.95)); } }
-    @keyframes shine { 0% { left: -75%; } 100% { left: 130%; } }
-    @keyframes twinkle { 0% { opacity: 0.4; } 100% { opacity: 1; } }
-    @keyframes shoot { 0% { transform: translate(0, 0) rotate(-35deg); opacity: 0; } 3% { opacity: 1; } 16% { transform: translate(-60vw, 42vh) rotate(-35deg); opacity: 0; } 100% { transform: translate(-60vw, 42vh) rotate(-35deg); opacity: 0; } }
-    @keyframes hnyPop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
-    @keyframes hnyGlow { 0%, 100% { filter: drop-shadow(0 0 5px rgba(34, 211, 238, 0.5)); } 50% { filter: drop-shadow(0 0 16px rgba(244, 114, 182, 0.95)); } }
-    body::before {
-      content: "";
-      position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
-      z-index: -1; pointer-events: none;
-      background-image:
-        radial-gradient(2.5px 2.5px at 20px 30px, #ffffff, transparent),
-        radial-gradient(3.5px 3.5px at 90px 80px, #cfe8ff, transparent),
-        radial-gradient(2.5px 2.5px at 150px 150px, #ffffff, transparent),
-        radial-gradient(4px 4px at 60px 130px, #ffd1f0, transparent),
-        radial-gradient(2.5px 2.5px at 180px 40px, #ffffff, transparent),
-        radial-gradient(3px 3px at 40px 100px, #ffffff, transparent),
-        radial-gradient(3.5px 3.5px at 120px 20px, #d6ccff, transparent),
-        radial-gradient(3px 3px at 200px 120px, #ffffff, transparent);
-      background-size: 200px 200px, 260px 260px, 320px 320px, 240px 240px, 180px 180px, 140px 140px, 280px 280px, 220px 220px;
-      animation: twinkle 3s ease-in-out infinite alternate;
+
+    function greet() {
+      const name = document.getElementById("nameInput").value.trim();
+      document.getElementById("greeting").textContent = name
+        ? "Happy New Year 2027, " + name + "! Welcome to NUCATI FIXCO."
+        : "Please enter your name first.";
     }
-    body::after, nav::before, html::before, html::after, h1::before, h1::after,
-    nav a:nth-child(1)::before, nav a:nth-child(2)::before, nav a:nth-child(3)::before, nav a:nth-child(4)::before {
-      content: ""; position: fixed; height: 2px; z-index: -1; pointer-events: none; border-radius: 2px;
-      background: linear-gradient(90deg, #ffffff, rgba(255, 255, 255, 0));
-      box-shadow: 0 0 8px 1px rgba(255, 255, 255, 0.8); opacity: 0;
+
+    function checkCode() {
+      const code = document.getElementById("codeInput").value.trim();
+      if (!code) {
+        document.getElementById("result").textContent = "Please paste some JavaScript code first.";
+        return;
+      }
+      try {
+        new Function(code);
+        document.getElementById("result").textContent = "No syntax errors found!";
+      } catch (err) {
+        document.getElementById("result").textContent = "Syntax Error: " + err.message;
+      }
     }
-    body::after { top: 6%; left: 78%; width: 150px; animation: shoot 3s linear infinite; }
-    nav::before { top: 2%; left: 45%; width: 120px; animation: shoot 3.5s linear infinite 1s; }
-    html::before { top: 10%; left: 95%; width: 130px; animation: shoot 4s linear infinite 2s; }
-    html::after { top: 0%; left: 62%; width: 110px; animation: shoot 3.2s linear infinite 0.7s; }
-    h1::before { top: 18%; left: 88%; width: 160px; animation: shoot 3.8s linear infinite 0.5s; }
-    h1::after { top: 4%; left: 28%; width: 100px; animation: shoot 4.2s linear infinite 1.8s; }
-    nav a:nth-child(1)::before { top: 14%; left: 70%; width: 140px; animation: shoot 3.4s linear infinite 2.4s; }
-    nav a:nth-child(2)::before { top: 1%; left: 85%; width: 120px; animation: shoot 4.4s linear infinite 1.3s; }
-    nav a:nth-child(3)::before { top: 22%; left: 98%; width: 150px; animation: shoot 3.6s linear infinite 0.2s; }
-    nav a:nth-child(4)::before { top: 8%; left: 52%; width: 110px; animation: shoot 4.8s linear infinite 3s; }
-    nav { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 20px; }
-    nav::after {
-      content: "Happy New Year 2027"; flex-basis: 100%; text-align: center; font-weight: bold;
-      font-size: 1.8rem; letter-spacing: 2px; margin: 6px 0 4px;
-      background: linear-gradient(90deg, #22d3ee, #a78bfa, #f472b6, #a78bfa, #22d3ee);
-      background-size: 300% auto; -webkit-background-clip: text; background-clip: text; color: transparent;
-      animation: buttonFade 4s linear infinite, hnyGlow 2.4s ease-in-out infinite, hnyPop 2.4s ease-in-out infinite;
-    }
-    nav a {
-      color: #c4b5fd; text-decoration: none; font-weight: bold; padding: 8px 14px;
-      border: 1px solid #7c3aed; border-radius: 10px; background: rgba(10, 6, 30, 0.65); transition: background 0.3s, color 0.3s;
-    }
-    nav a:hover { background: rgba(10, 6, 30, 0.95); color: #67e8f9; }
-    .logo { display: block; width: 90px; height: auto; margin: 0 auto 10px; animation: glow 2s ease-in-out infinite; }
-    .logo stop:nth-child(1) { stop-color: #22d3ee; }
-    .logo stop:nth-child(2) { stop-color: #a78bfa; }
-    .logo stop:nth-child(3) { stop-color: #f472b6; }
-    .logo > path:first-of-type { fill: #0b0620; }
-    .logo > path:last-of-type { stroke: #0b0620; }
-    .logo g { stroke: #a78bfa; }
-    .logo circle, .logo ellipse { fill: #22d3ee; }
-    h1 {
-      text-align: center; font-size: 2.4rem;
-      background: linear-gradient(90deg, #67e8f9, #a78bfa, #f472b6, #a78bfa, #67e8f9);
-      background-size: 300% auto; -webkit-background-clip: text; background-clip: text; color: transparent;
-      animation: buttonFade 4s linear infinite;
-    }
-    h2 { color: #c4b5fd; border-left: 4px solid #22d3ee; padding-left: 10px; margin-top: 36px; }
-    ul { padding: 0; }
-    li {
-      list-style: none; background: rgba(10, 6, 30, 0.75); border: 1px solid #4c1d95;
-      margin-bottom: 10px; padding: 14px; border-radius: 12px; transition: transform 0.2s, border-color 0.3s, background 0.3s;
-    }
-    li:hover { transform: translateX(8px); border-color: #22d3ee; background: rgba(30, 16, 70, 0.9); }
-    button {
-      position: relative; overflow: hidden;
-      background: linear-gradient(90deg, #db2777, #7c3aed, #06b6d4, #7c3aed, #db2777);
-      background-size: 300% auto; animation: buttonFade 4s linear infinite; color: #ffffff;
-      font-weight: bold; border: 0; border-radius: 10px; padding: 12px 20px; margin: 8px 0; cursor: pointer;
-      transition: transform 0.15s, box-shadow 0.3s, filter 0.3s;
-    }
-    button::after {
-      content: ""; position: absolute; top: 0; left: -75%; width: 50%; height: 100%;
-      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.7), transparent);
-      transform: skewX(-20deg); pointer-events: none;
-    }
-    button:hover { transform: translateY(-2px); box-shadow: 0 0 22px rgba(34, 211, 238, 0.9); filter: brightness(1.15); }
-    button:hover::after { animation: shine 0.7s ease; }
-    input, textarea {
-      box-sizing: border-box; width: 100%; background: rgba(10, 6, 30, 0.85); color: #ede9fe;
-      border: 1px solid #4c1d95; border-radius: 10px; padding: 12px; font-size: 1rem; transition: border-color 0.3s, box-shadow 0.3s;
-    }
-    input[type="checkbox"] { width: auto; }
-    textarea { font-family: monospace; }
-    input:focus, textarea:focus { outline: none; border-color: #22d3ee; box-shadow: 0 0 14px rgba(34, 211, 238, 0.55); }
-    #tip, #greeting, #result, #score { color: #fde68a; font-weight: bold; min-height: 1.5em; }
-    details { background: rgba(10, 6, 30, 0.8); border: 1px solid #4c1d95; border-radius: 12px; padding: 14px; margin-bottom: 10px; transition: border-color 0.3s; }
-    details:hover { border-color: #22d3ee; }
-    summary { cursor: pointer; font-weight: bold; color: #c4b5fd; }
-    code { background: #0b0620; padding: 2px 6px; border-radius: 6px; color: #fde68a; }
-    #nucati-toggle-btn {
-      position: fixed; top: 20px; right: 20px;
-      background: linear-gradient(135deg, #db2777, #7c3aed, #06b6d4); background-size: 100% 100%; animation: none;
-      color: #ffffff; border: 1px solid rgba(103, 232, 249, 0.5); border-radius: 50px; padding: 14px 22px; margin: 0;
-      font-family: system-ui, -apple-system, sans-serif; font-size: 15px; font-weight: 700; cursor: pointer;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55), 0 0 14px rgba(124, 58, 237, 0.5); z-index: 99999;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    #nucati-toggle-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(34, 211, 238, 0.6); }
-    #nucati-chat-box {
-      display: none; position: fixed; top: 82px; right: 20px; width: 330px; max-width: 90vw; height: 430px;
+  </script>
+
+  <script src="nucati-ai.js"></script>
+</body>
+</html>
