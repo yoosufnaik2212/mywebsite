@@ -4,139 +4,216 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NUCATI FIXCO | Maldives</title>
-  <meta name="description" content="NUCATI FIXCO from the Maldives: free lessons on fixing JavaScript bugs and keeping your website safe, with a bug checker, security checklist and quiz.">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "NUCATI FIXCO",
-    "alternateName": "NUCATI FIXCO Maldives",
-    "url": "https://yoosufnaik2212.github.io/mywebsite/"
-  }
-  </script>
-  <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <!-- Links your Nucati AI CSS file -->
+  <link rel="stylesheet" href="nucati-ai.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 30px 20px;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: #ffffff;
+      min-height: 100vh;
+      background-color: #991b1b;
+      background-image: linear-gradient(
+        -45deg,
+        #7f1d1d,
+        #dc2626,
+        #f97316,
+        #facc15,
+        #dc2626
+      );
+      background-size: 400% 400%;
+      animation: fieryFlow 4s ease infinite;
+      box-sizing: border-box;
+    }
+
+    @keyframes fieryFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 35px;
+    }
+
+    nav a {
+      text-decoration: none;
+      background-color: rgba(24, 5, 3, 0.78);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    nav a:hover {
+      background-color: rgba(245, 158, 11, 0.35);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    header h1 {
+      font-size: 38px;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+    }
+
+    header p {
+      font-size: 16px;
+      color: #fef3c7;
+    }
+
+    section {
+      margin-bottom: 36px;
+    }
+
+    h2 {
+      border-left: 4px solid #fbbf24;
+      padding-left: 12px;
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+
+    .lesson-card {
+      background-color: rgba(24, 5, 3, 0.75);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      background-color: rgba(24, 5, 3, 0.82);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      border-radius: 8px;
+      padding: 12px;
+      color: #ffffff;
+      font-size: 14px;
+      box-sizing: border-box;
+      margin-bottom: 12px;
+    }
+
+    textarea {
+      height: 110px;
+      font-family: monospace;
+      resize: vertical;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 14px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+    }
+
+    .output-text {
+      margin-top: 10px;
+      font-weight: 600;
+      color: #fef08a;
+    }
+  </style>
 </head>
 <body>
+
   <nav>
     <a href="index.html">Home</a>
-    <a href="security.html">Security Lessons</a>
-    <a href="checker.html">Security Checker</a>
+    <a href="security-lessons.html">Security Lessons</a>
+    <a href="security-checker.html">Security Checker</a>
     <a href="quiz.html">Quiz</a>
   </nav>
 
-  <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" role="img" aria-label="NUCATI FIXCO logo">
-    <defs>
-      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#38bdf8"/>
-        <stop offset="55%" stop-color="#a78bfa"/>
-        <stop offset="100%" stop-color="#4ade80"/>
-      </linearGradient>
-    </defs>
-    <path d="M50 5 L90 20 V55 C90 85 70 105 50 115 C30 105 10 85 10 55 V20 Z" fill="#0f172a" stroke="url(#g)" stroke-width="5" stroke-linejoin="round"/>
-    <g stroke="#4ade80" stroke-width="3" stroke-linecap="round" fill="none">
-      <path d="M46 37 L40 29"/>
-      <path d="M54 37 L60 29"/>
-      <path d="M36 58 L26 52"/>
-      <path d="M36 68 L25 68"/>
-      <path d="M38 78 L28 86"/>
-      <path d="M64 58 L74 52"/>
-      <path d="M64 68 L75 68"/>
-      <path d="M62 78 L72 86"/>
-    </g>
-    <circle cx="50" cy="43" r="8" fill="#4ade80"/>
-    <ellipse cx="50" cy="66" rx="14" ry="19" fill="#4ade80"/>
-    <path d="M50 50 V85" stroke="#0f172a" stroke-width="2.5"/>
-  </svg>
+  <div class="container">
+    <header>
+      <h1>NUCATI FIXCO</h1>
+      <p>Learn to build websites, fix bugs and stay safe online. Made in the Maldives.</p>
+    </header>
 
-  <h1>NUCATI FIXCO</h1>
-  <p>Learn to build websites, fix bugs and stay safe online. Made in the Maldives.</p>
+    <section>
+      <h2>Lessons</h2>
+      <div class="lesson-card">Build your first website</div>
+      <div class="lesson-card">Find and fix bugs</div>
+      <div class="lesson-card">Protect your website</div>
+      <button class="btn" onclick="showTip()">Show a safety tip</button>
+      <p id="tip-output" class="output-text"></p>
+    </section>
 
-  <h2>Lessons</h2>
-  <ul>
-    <li>Build your first website</li>
-    <li>Find and fix bugs</li>
-    <li>Protect your website</li>
-  </ul>
+    <section>
+      <h2>Say hello</h2>
+      <input type="text" id="name-input" placeholder="Type your name">
+      <button class="btn" onclick="greetUser()">Greet me</button>
+      <p id="greet-output" class="output-text"></p>
+    </section>
 
-  <button id="tipButton">Show a safety tip</button>
-  <p id="tip"></p>
-
-  <h2>Say hello</h2>
-  <input id="nameBox" placeholder="Type your name">
-  <button id="helloButton">Greet me</button>
-  <p id="greeting"></p>
-
-  <h2>Bug checker</h2>
-  <textarea id="codeBox" rows="6" placeholder="Paste JavaScript here"></textarea>
-  <button id="checkButton">Check my code</button>
-  <p id="result"></p>
+    <section>
+      <h2>Bug checker</h2>
+      <textarea id="code-input" placeholder="Paste JavaScript here"></textarea>
+      <button class="btn" onclick="checkCode()">Check my code</button>
+      <p id="bug-output" class="output-text"></p>
+    </section>
+  </div>
 
   <script>
-    const tips = [
-      "Never put passwords in your code.",
-      "Turn on two-factor authentication.",
-      "Keep your software updated."
-    ];
-    let number = 0;
-
-    document.getElementById("tipButton").addEventListener("click", function () {
-      document.getElementById("tip").textContent = tips[number];
-      number = (number + 1) % tips.length;
-    });
-
-    document.getElementById("helloButton").addEventListener("click", function () {
-      const name = document.getElementById("nameBox").value.trim();
-      const greeting = document.getElementById("greeting");
-
-      if (name === "") {
-        greeting.textContent = "Please type your name.";
-      } else if (name.length > 20) {
-        greeting.textContent = "That name is too long.";
-      } else {
-        greeting.textContent = "Hello, " + name + "!";
-      }
-    });
-
-    function explainError(message) {
-      const m = message.toLowerCase();
-      if (m.includes("unexpected token ';'") || m.includes("unexpected token ')'")) {
-        return "Check your brackets. You may have opened ( but forgot to close it with ).";
-      }
-      if (m.includes("unexpected end of input")) {
-        return "Your code ends too early. A closing bracket } or ) is probably missing.";
-      }
-      if (m.includes("missing ) after")) {
-        return "A closing bracket ) is missing.";
-      }
-      if (m.includes("unexpected identifier")) {
-        return "Something is out of place. Check for a missing comma, operator or semicolon just before it.";
-      }
-      if (m.includes("invalid or unexpected token")) {
-        return "There is a strange character. Check for a missing quote mark.";
-      }
-      if (m.includes("has already been declared")) {
-        return "You used the same variable name twice with let or const. Use a different name.";
-      }
-      return "Look at the line where the problem starts and check your brackets, quotes and commas.";
+    function showTip() {
+      const tips = [
+        "Never share your API keys or passwords inside public GitHub repositories!",
+        "Always use HTTPS to keep user data encrypted.",
+        "Validate and sanitize user inputs to prevent XSS attacks."
+      ];
+      const randomTip = tips[Math.floor(Math.random() * tips.length)];
+      document.getElementById("tip-output").textContent = "Safety Tip: " + randomTip;
     }
 
-    document.getElementById("checkButton").addEventListener("click", function () {
-      const code = document.getElementById("codeBox").value;
-      const result = document.getElementById("result");
+    function greetUser() {
+      const name = document.getElementById("name-input").value.trim();
+      document.getElementById("greet-output").textContent = name
+        ? "Hello, " + name + "! Welcome to NUCATI FIXCO."
+        : "Please enter your name first.";
+    }
 
-      if (code.trim() === "") {
-        result.textContent = "Please paste some code first.";
+    function checkCode() {
+      const code = document.getElementById("code-input").value.trim();
+      if (!code) {
+        document.getElementById("bug-output").textContent = "Please paste some JavaScript code first.";
         return;
       }
-
       try {
         new Function(code);
-        result.textContent = "No syntax errors found. It may still have other bugs.";
-      } catch (error) {
-        result.textContent = "Bug found: " + error.message + " | Hint: " + explainError(error.message);
+        document.getElementById("bug-output").textContent = "No syntax errors found!";
+      } catch (err) {
+        document.getElementById("bug-output").textContent = "Syntax Error: " + err.message;
       }
-    });
+    }
   </script>
+
+  <!-- Loads and displays your Nucati AI button & chat box -->
+  <script src="nucati-ai.js"></script>
 </body>
 </html>
